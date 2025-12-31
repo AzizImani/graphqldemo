@@ -1,0 +1,89 @@
+type Query {
+    users: [User!]!
+    user(id: ID!): User
+
+    products: [Product!]!
+    product(id: ID!): Product
+    productsByCategory(category: String!): [Product!]!
+
+    orders: [Order!]!
+    order(id: ID!): Order
+    ordersByUser(userId: ID!): [Order!]!
+}
+
+type Mutation {
+    createUser(input: CreateUserInput!): User!
+    createProduct(input: CreateProductInput!): Product!
+    createOrder(input: CreateOrderInput!): Order!
+}
+
+type User {
+    id: ID!
+    username: String!
+    email: String!
+    firstName: String
+    lastName: String
+    phone: String
+    createdAt: String!
+    orders: [Order!]!
+}
+
+type Product {
+    productId: ID!
+    name: String!
+    description: String
+    price: Float!
+    stockQuantity: Int!
+    category: String
+    imageUrl: String
+}
+
+type Order {
+    id: ID!
+    user: User!
+    orderDate: String!
+    status: String!
+    totalAmount: Float!
+    shippingAddress: String!
+    paymentMethod: String!
+    orderItems: [OrderItem!]!
+}
+
+type OrderItem {
+    orderItemId: ID!
+    order: Order!
+    product: Product!
+    quantity: Int!
+    unitPrice: Float!
+    subtotal: Float!
+}
+
+input CreateUserInput {
+    username: String!
+    email: String!
+    password: String!
+    firstName: String
+    lastName: String
+    phone: String
+}
+
+input CreateProductInput {
+    name: String!
+    description: String
+    price: Float!
+    stockQuantity: Int!
+    category: String
+    imageUrl: String
+}
+
+input CreateOrderInput {
+    userId: ID!
+    shippingAddress: String!
+    paymentMethod: String!
+    items: [OrderItemInput!]!
+}
+
+input OrderItemInput {
+    productId: ID!
+    quantity: Int!
+}

@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: GraphqlDemo
+  graphql:
+    graphiql:
+      enabled: true
+      path: /graphql
+  jpa:
+    hibernate:
+      ddl-auto: update
+  datasource:
+    url: jdbc:h2:mem:ecommerce
+    driverClassName: org.h2.Driver
+  h2:
+    console:
+      enabled: true
